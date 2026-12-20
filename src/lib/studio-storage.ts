@@ -56,8 +56,8 @@ export function getStorageMode(): StorageMode {
 
 function getGitHubConfig() {
   const token = getEnv("GITHUB_TOKEN");
-  const owner = getEnv("GITHUB_OWNER") || "mattgrassetti-afk";
-  const repo = getEnv("GITHUB_REPO") || "r-table-site";
+  const owner = getEnv("GITHUB_OWNER") || "rtableofficial-bot";
+  const repo = getEnv("GITHUB_REPO") || "sito-r-table-v1.0";
   const branch = getEnv("GITHUB_BRANCH") || "main";
   if (!token) {
     throw new Error(
