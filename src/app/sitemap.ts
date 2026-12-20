@@ -1,13 +1,19 @@
 import type { MetadataRoute } from "next";
 import { campaigns, projects, tools } from "@/lib/data";
 
+function normalizeOrigin(raw: string): string {
+  const trimmed = raw.trim().replace(/\/$/, "");
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  return `https://${trimmed}`;
+}
+
 function getSiteOrigin(): string {
   const envUrl =
-    process.env.URL ||
-    process.env.DEPLOY_PRIME_URL ||
     process.env.NEXT_PUBLIC_SITE_URL ||
-    "https://r-table.netlify.app";
-  return envUrl.replace(/\/$/, "");
+    process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+    process.env.VERCEL_URL ||
+    "https://r-table-site.vercel.app";
+  return normalizeOrigin(envUrl);
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {

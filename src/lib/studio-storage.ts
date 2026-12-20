@@ -61,7 +61,7 @@ function getGitHubConfig() {
   const branch = getEnv("GITHUB_BRANCH") || "main";
   if (!token) {
     throw new Error(
-      "GITHUB_TOKEN non configurato nelle Environment Variables di Netlify. Aggiungilo per abilitare il salvataggio online."
+      "GITHUB_TOKEN non configurato nelle Environment Variables di Vercel. Aggiungilo per abilitare il salvataggio online."
     );
   }
   return { token, owner, repo, branch };

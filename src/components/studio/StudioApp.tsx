@@ -230,7 +230,7 @@ export function StudioApp() {
       notify(
         "ok",
         json.mode === "github"
-          ? "Pubblicato su GitHub! Netlify aggiornerà il sito automaticamente in ~30–60s."
+          ? "Pubblicato su GitHub! Vercel aggiornerà il sito automaticamente in ~30–60s."
           : "Modifiche salvate in locale su disco.",
         json.commitUrl
       );
@@ -472,7 +472,7 @@ export function StudioApp() {
                 {storageMode === "github" ? (
                   <>
                     <Cloud className="h-3.5 w-3.5 text-accent-aether" />
-                    <span>Online (GitHub → Netlify)</span>
+                    <span>Online (GitHub → Vercel)</span>
                   </>
                 ) : (
                   <>
