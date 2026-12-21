@@ -1158,6 +1158,84 @@ export function CampaignsEditor({
                   )}
                 </div>
 
+                {/* Trailer Campagna (YouTube) */}
+                <div className="rounded-xl border border-border-celestial bg-bg-void/50 p-4 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="astral-label text-[11px] text-accent-gold">
+                      Trailer Campagna (YouTube)
+                    </span>
+                    <span className="text-[11px] text-text-mist">
+                      Opzionale · mostra solo la copertina cliccabile verso YouTube
+                    </span>
+                  </div>
+                  <div className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-end">
+                    <div className="flex-1">
+                      <FieldInput
+                        label="URL o ID YouTube del Trailer"
+                        hint="Incolla il link del trailer YouTube o l'ID di 11 caratteri"
+                        placeholder="https://www.youtube.com/watch?v=..."
+                        value={activeCampaign.trailerVideoId || ""}
+                        onChange={(val) =>
+                          updateActiveCampaign((c) => ({
+                            ...c,
+                            trailerVideoId: val.trim()
+                              ? extractYouTubeId(val)
+                              : "",
+                          }))
+                        }
+                      />
+                    </div>
+                    {activeCampaign.trailerVideoId && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateActiveCampaign((c) => ({
+                            ...c,
+                            trailerVideoId: "",
+                          }))
+                        }
+                        className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-border-celestial bg-bg-panel/60 px-3 py-2.5 text-xs text-text-mist hover:text-red-300 hover:border-red-400/50 cursor-pointer shrink-0"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                        <span>Rimuovi</span>
+                      </button>
+                    )}
+                  </div>
+                  {/^[a-zA-Z0-9_-]{11}$/.test(
+                    activeCampaign.trailerVideoId || ""
+                  ) && (
+                    <div className="flex items-center justify-between gap-3 rounded-lg border border-border-celestial bg-bg-nebula/80 p-2.5">
+                      <div className="flex items-center gap-3 min-w-0">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={`https://i.ytimg.com/vi/${activeCampaign.trailerVideoId}/hqdefault.jpg`}
+                          alt="Anteprima trailer YouTube"
+                          className="h-14 w-24 rounded object-cover border border-border-celestial shrink-0"
+                        />
+                        <div className="text-xs text-text-mist min-w-0">
+                          <p className="text-text-starlight font-medium">
+                            Anteprima trailer YouTube rilevata
+                          </p>
+                          <p className="truncate">
+                            ID: {activeCampaign.trailerVideoId}
+                          </p>
+                        </div>
+                      </div>
+                      <a
+                        href={`https://www.youtube.com/watch?v=${encodeURIComponent(
+                          activeCampaign.trailerVideoId || ""
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs text-accent-aether hover:text-text-starlight shrink-0"
+                      >
+                        <span>Apri</span>
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    </div>
+                  )}
+                </div>
+
                 <FieldTextarea
                   label="Sinossi Completa"
                   rows={4}

@@ -66,6 +66,7 @@ export interface Campaign {
   coverPosition?: string;
   coverZoom?: number;
   coverFit?: "cover" | "contain";
+  trailerVideoId?: string;
   aura?: "gold" | "aether" | "arcane";
   synopsis: string;
   themes: string[];

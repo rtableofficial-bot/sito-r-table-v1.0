@@ -33,7 +33,7 @@ export function isAuthConfigured(): boolean {
 
 export function getClientKey(request: Request): string {
   const ip =
-    request.headers.get("x-nf-client-connection-ip") ||
+    request.headers.get("x-real-ip")?.trim() ||
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
     "local";
   return ip;

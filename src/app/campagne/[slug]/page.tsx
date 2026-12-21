@@ -155,6 +155,23 @@ export default async function CampaignDetailPage({ params }: PageProps) {
       </section>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-20">
+        {/* Campaign Trailer */}
+        {campaign.trailerVideoId && (
+          <section aria-labelledby="trailer-heading" className="space-y-6">
+            <div className="space-y-1.5">
+              <p className="astral-label text-accent-gold">Anteprima</p>
+              <h2 id="trailer-heading">Trailer della Cronaca</h2>
+            </div>
+            <div className="max-w-4xl">
+              <LiteYouTubeEmbed
+                videoId={campaign.trailerVideoId}
+                title={`Trailer — ${campaign.title}`}
+                chronicleLabel={`${campaign.chronicleNumber} · Trailer`}
+              />
+            </div>
+          </section>
+        )}
+
         {/* Episodes Gallery */}
         <section aria-labelledby="episodi-heading" className="space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">

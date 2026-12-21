@@ -10,7 +10,7 @@ import type { ProjectPhase } from "@/types/content";
 export const metadata: Metadata = {
   title: "Progetti",
   description:
-    "I progetti di R-Table: zine e ambientazioni, raccolte di scenari, tavoli aperti dal vivo e speciali narrativi.",
+    "I progetti di R-Table: ambientazioni originali, raccolte di scenari, tavoli aperti dal vivo e speciali narrativi.",
 };
 
 function getPhaseVariant(phase: ProjectPhase) {
@@ -41,7 +41,7 @@ export default function ProgettiPage() {
             Progetti &amp; Nuovi Orizzonti
           </h1>
           <p className="text-text-mist max-w-[64ch] text-base md:text-lg leading-relaxed">
-            Dalle zine nate al tavolo agli scenari pronti da giocare, fino ai
+            Dalle ambientazioni nate al tavolo agli scenari pronti da giocare, fino ai
             tavoli dal vivo e agli speciali video: apri ogni scheda per vedere
             stato dei lavori, dettagli e roadmap.
           </p>

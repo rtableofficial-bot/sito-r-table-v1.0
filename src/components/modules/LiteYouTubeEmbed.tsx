@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Play } from "lucide-react";
+import { ExternalLink, Play } from "lucide-react";
 
 export interface LiteYouTubeEmbedProps {
   videoId: string;
@@ -20,46 +20,27 @@ export function LiteYouTubeEmbed({
   duration,
   className = "",
 }: LiteYouTubeEmbedProps) {
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [useAstralFallback, setUseAstralFallback] = useState(
-    () => !YOUTUBE_ID_REGEX.test(videoId)
-  );
+  const isValidVideoId = YOUTUBE_ID_REGEX.test(videoId);
+  const [useAstralFallback, setUseAstralFallback] = useState(!isValidVideoId);
   const imgRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
+    setUseAstralFallback(!YOUTUBE_ID_REGEX.test(videoId));
     const img = imgRef.current;
     if (img && img.complete && img.naturalWidth <= 120) {
       setUseAstralFallback(true);
     }
   }, [videoId]);
 
-  const thumbnailUrl = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+  const thumbnailUrl = `https://i.ytimg.com/vi/${encodeURIComponent(
+    videoId
+  )}/hqdefault.jpg`;
+  const youtubeWatchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(
+    videoId
+  )}`;
 
-  if (isLoaded) {
-    return (
-      <div
-        className={`relative aspect-video w-full overflow-hidden rounded-xl border border-accent-gold/40 bg-bg-void shadow-[0_0_32px_rgba(56,214,196,0.14)] ${className}`}
-      >
-        <iframe
-          className="h-full w-full"
-          src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(
-            videoId
-          )}?autoplay=1&rel=0`}
-          title={title}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowFullScreen
-        />
-      </div>
-    );
-  }
-
-  return (
-    <button
-      type="button"
-      onClick={() => setIsLoaded(true)}
-      aria-label={`Riproduci episodio: ${title}`}
-      className={`group relative block aspect-video w-full overflow-hidden rounded-xl border border-border-celestial bg-bg-nebula text-left cursor-pointer transition-all duration-300 hover:border-accent-gold/65 hover:shadow-[0_0_32px_rgba(226,179,84,0.18)] ${className}`}
-    >
+  const innerContent = (
+    <>
       {!useAstralFallback ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -73,7 +54,7 @@ export function LiteYouTubeEmbed({
               setUseAstralFallback(true);
             }
           }}
-          className="h-full w-full object-cover opacity-85 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          className="h-full w-full object-cover opacity-90 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
       ) : (
         <div
@@ -157,6 +138,13 @@ export function LiteYouTubeEmbed({
         </span>
       )}
 
+      {isValidVideoId && (
+        <span className="pointer-events-none absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 astral-label rounded-full border border-accent-gold/50 bg-bg-void/80 px-3 py-1 text-[10px] text-accent-gold backdrop-blur-sm transition-colors duration-300 group-hover:border-accent-gold group-hover:bg-accent-gold group-hover:text-bg-void">
+          <span>Apri su YouTube</span>
+          <ExternalLink className="h-3 w-3" strokeWidth={1.75} />
+        </span>
+      )}
+
       {/* Central Geometric/Circular Alchemical Gold Play Medallion */}
       <span className="absolute inset-0 flex items-center justify-center">
         <span className="relative inline-flex h-16 w-16 sm:h-[72px] sm:w-[72px] items-center justify-center">
@@ -176,6 +164,29 @@ export function LiteYouTubeEmbed({
           </span>
         </span>
       </span>
-    </button>
+    </>
+  );
+
+  if (!isValidVideoId) {
+    return (
+      <div
+        aria-label={title}
+        className={`relative block aspect-video w-full overflow-hidden rounded-xl border border-border-celestial bg-bg-nebula text-left ${className}`}
+      >
+        {innerContent}
+      </div>
+    );
+  }
+
+  return (
+    <a
+      href={youtubeWatchUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Guarda su YouTube: ${title}`}
+      className={`group relative block aspect-video w-full overflow-hidden rounded-xl border border-border-celestial bg-bg-nebula text-left cursor-pointer transition-all duration-300 hover:border-accent-gold/65 hover:shadow-[0_0_32px_rgba(226,179,84,0.18)] ${className}`}
+    >
+      {innerContent}
+    </a>
   );
 }
