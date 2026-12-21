@@ -6,8 +6,8 @@
     "subtitle": "Quattro fratelli, un padre oscuro e tiranno, quale sarà la sua eredità?",
     "status": "In arrivo",
     "atmosphere": "Fantasy / Arcano",
-    "system": "D&D 5e",
-    "genre": "Dark Fantasy / Arcano",
+    "system": "Daggerheart",
+    "genre": "",
     "atmosphereSystemTags": [],
     "episodesCount": 0,
     "coverImage": "/covers/img-20261217-wa0033-fazc.jpg",
@@ -20,7 +20,7 @@
       {
         "name": "Johnny",
         "role": "Master",
-        "character": ""
+        "character": "Master"
       },
       {
         "name": "Marco",
@@ -48,6 +48,7 @@
     "draft": false,
     "coverPosition": "50% 50%",
     "coverZoom": 1,
-    "coverFit": "cover"
+    "coverFit": "cover",
+    "trailerVideoId": "ydK7LXiAVTI"
   }
 ]
