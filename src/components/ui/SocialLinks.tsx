@@ -75,6 +75,30 @@ const SOCIAL_STYLE_MAP: Record<
       </svg>
     ),
   },
+  buymeacoffee: {
+    headerClasses:
+      "border-[#FFDD00]/60 bg-[#FFDD00]/12 text-[#FDE047] hover:border-[#FFDD00] hover:bg-[#FFDD00]/24 hover:text-white hover:shadow-[0_0_18px_rgba(255,221,0,0.28)]",
+    cardClasses:
+      "border-[#FFDD00]/55 bg-[#FFDD00]/12 text-[#FDE047] hover:border-[#FFDD00] hover:bg-[#FFDD00]/24 hover:text-white hover:shadow-[0_0_22px_rgba(255,221,0,0.26)]",
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-4 w-4 shrink-0"
+        aria-hidden="true"
+      >
+        <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+        <line x1="6" x2="6" y1="2" y2="4" />
+        <line x1="10" x2="10" y1="2" y2="4" />
+        <line x1="14" x2="14" y1="2" y2="4" />
+      </svg>
+    ),
+  },
 };
 
 const configuredChannels = (tavolaRaw as TavolaContent).socialChannels || [];
@@ -86,6 +110,13 @@ export const SOCIAL_CHANNELS: SocialChannel[] = configuredChannels.map(
   })
 );
 
+function getDisabledClasses(baseClasses: string): string {
+  return baseClasses
+    .split(" ")
+    .filter((cls) => !cls.startsWith("hover:"))
+    .join(" ");
+}
+
 export function SocialButtons({
   variant = "header",
   onNavigate,
@@ -96,20 +127,41 @@ export function SocialButtons({
   if (variant === "header") {
     return (
       <div className="hidden sm:flex items-center gap-2">
-        {SOCIAL_CHANNELS.map((social) => (
-          <a
-            key={social.id}
-            href={social.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={social.label}
-            title={social.label}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-2.5 lg:px-3 py-2 text-[11px] font-medium uppercase tracking-[0.1em] transition-all duration-200 ${social.headerClasses}`}
-          >
-            {social.icon}
-            <span className="hidden lg:inline">{social.label}</span>
-          </a>
-        ))}
+        {SOCIAL_CHANNELS.map((social) => {
+          const href = social.href.trim();
+          const hasLink = Boolean(href);
+          if (!hasLink) {
+            return (
+              <button
+                key={social.id}
+                type="button"
+                disabled
+                aria-disabled="true"
+                aria-label={`${social.label} (link in arrivo)`}
+                title={`${social.label} — Link in arrivo`}
+                className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-[11px] font-medium uppercase tracking-[0.08em] whitespace-nowrap cursor-not-allowed opacity-70 ${getDisabledClasses(social.headerClasses)}`}
+              >
+                {social.icon}
+                <span className="hidden xl:inline">{social.label}</span>
+              </button>
+            );
+          }
+
+          return (
+            <a
+              key={social.id}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={social.label}
+              title={social.label}
+              className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-[11px] font-medium uppercase tracking-[0.08em] whitespace-nowrap transition-all duration-200 ${social.headerClasses}`}
+            >
+              {social.icon}
+              <span className="hidden xl:inline">{social.label}</span>
+            </a>
+          );
+        })}
       </div>
     );
   }
@@ -117,37 +169,75 @@ export function SocialButtons({
   if (variant === "drawer") {
     return (
       <div className="pt-6 w-full max-w-xs flex flex-col gap-3">
-        {SOCIAL_CHANNELS.map((social) => (
-          <a
-            key={social.id}
-            href={social.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={onNavigate}
-            className={`flex items-center justify-center gap-2.5 rounded-lg border px-5 py-3 text-sm font-medium uppercase tracking-[0.1em] transition-all ${social.headerClasses}`}
-          >
-            {social.icon}
-            <span>{social.label}</span>
-          </a>
-        ))}
+        {SOCIAL_CHANNELS.map((social) => {
+          const href = social.href.trim();
+          if (!href) {
+            return (
+              <button
+                key={social.id}
+                type="button"
+                disabled
+                aria-disabled="true"
+                title={`${social.label} — Link in arrivo`}
+                className={`flex items-center justify-center gap-2.5 rounded-lg border px-5 py-3 text-sm font-medium uppercase tracking-[0.1em] cursor-not-allowed opacity-70 ${getDisabledClasses(social.headerClasses)}`}
+              >
+                {social.icon}
+                <span>{social.label}</span>
+              </button>
+            );
+          }
+
+          return (
+            <a
+              key={social.id}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={onNavigate}
+              className={`flex items-center justify-center gap-2.5 rounded-lg border px-5 py-3 text-sm font-medium uppercase tracking-[0.1em] transition-all ${social.headerClasses}`}
+            >
+              {social.icon}
+              <span>{social.label}</span>
+            </a>
+          );
+        })}
       </div>
     );
   }
 
   return (
     <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-      {SOCIAL_CHANNELS.map((social) => (
-        <a
-          key={social.id}
-          href={social.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`inline-flex items-center justify-center gap-2.5 rounded-xl border px-6 py-3.5 text-sm font-display font-semibold tracking-[0.06em] transition-all duration-200 hover:-translate-y-0.5 ${social.cardClasses}`}
-        >
-          {social.icon}
-          <span>{social.label}</span>
-        </a>
-      ))}
+      {SOCIAL_CHANNELS.map((social) => {
+        const href = social.href.trim();
+        if (!href) {
+          return (
+            <button
+              key={social.id}
+              type="button"
+              disabled
+              aria-disabled="true"
+              title={`${social.label} — Link in arrivo`}
+              className={`inline-flex items-center justify-center gap-2.5 rounded-xl border px-6 py-3.5 text-sm font-display font-semibold tracking-[0.06em] cursor-not-allowed opacity-70 ${getDisabledClasses(social.cardClasses)}`}
+            >
+              {social.icon}
+              <span>{social.label}</span>
+            </button>
+          );
+        }
+
+        return (
+          <a
+            key={social.id}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex items-center justify-center gap-2.5 rounded-xl border px-6 py-3.5 text-sm font-display font-semibold tracking-[0.06em] transition-all duration-200 hover:-translate-y-0.5 ${social.cardClasses}`}
+          >
+            {social.icon}
+            <span>{social.label}</span>
+          </a>
+        );
+      })}
     </div>
   );
 }

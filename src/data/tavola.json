@@ -91,20 +91,26 @@
     {
       "id": "instagram",
       "label": "Instagram",
-      "href": "https://www.instagram.com/",
+      "href": "https://www.instagram.com/rtable.official/",
       "description": "Retroscena, reel dal tavolo e novità"
     },
     {
       "id": "youtube",
       "label": "YouTube",
-      "href": "https://www.youtube.com/",
+      "href": "https://www.youtube.com/@R-Table",
       "description": "Campagne, episodi e speciali video"
     },
     {
       "id": "tipeee",
       "label": "Tipeee",
-      "href": "https://it.tipeee.com/",
+      "href": "",
       "description": "Sostieni il collettivo e i nuovi progetti"
+    },
+    {
+      "id": "buymeacoffee",
+      "label": "Buy Me a Coffee",
+      "href": "",
+      "description": "Offrici un caffè per sostenere il tavolo"
     }
   ],
   "home": {

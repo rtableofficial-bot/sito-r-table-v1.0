@@ -171,7 +171,7 @@ export interface ManifestoPrinciple {
 }
 
 export interface SocialLinkConfig {
-  id: "instagram" | "youtube" | "tipeee";
+  id: "instagram" | "youtube" | "tipeee" | "buymeacoffee";
   label: string;
   href: string;
   description: string;
