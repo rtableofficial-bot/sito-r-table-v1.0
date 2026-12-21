@@ -1,1 +1,25 @@
-[]
+[
+  {
+    "id": "collabora-cor-tavolo",
+    "emblem": "Progetto 1",
+    "category": "Collaborazioni",
+    "title": "Collabora cor tavolo",
+    "phase": "Ideazione",
+    "progress": 5,
+    "targetRelease": "2027-2028",
+    "system": "",
+    "featured": true,
+    "draft": false,
+    "summary": "Collabora con la tavola: abbiamo bisogno di disegnatori, montatori, persone che capiscono di audio e hardware, compositori/musicisti e ogni altra forma di arte e Magia Oscura.",
+    "longDescription": "",
+    "highlights": [],
+    "roadmap": [
+      {
+        "phase": "Fase 1",
+        "title": "Individuazione delle competenze necessarie",
+        "status": "in_corso"
+      }
+    ],
+    "specs": []
+  }
+]
