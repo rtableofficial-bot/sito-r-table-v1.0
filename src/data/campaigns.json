@@ -9,7 +9,7 @@
     "system": "Daggerheart",
     "genre": "",
     "atmosphereSystemTags": [],
-    "episodesCount": 0,
+    "episodesCount": 1,
     "coverImage": "/covers/img-20261217-wa0033-fazc.jpg",
     "aura": "gold",
     "synopsis": "Nel mondo crepuscolare di Ordo Linfae, retto dalla forza mutagena della Linfa e diviso in città-stato, l'Inquisizione bracca i maghi mentre le gilde manipolano la politica. Al centro della vicenda ci sono quattro fratelli reietti, segnati dall'infanzia brutale imposta dal padre, il leggendario bandito Raven: Nox, freddo Infernis dal corpo ricostruito nel metallo; Ribesel, bardo jazzista che nasconde il volto e affoga i rimorsi nell'alcol; Kreike, orco-Infernis dall'occhio di giada, venduto dal padre alla guardia cittadina; e Oscar, ingenuo detective Ribbet-Infernis accompagnato dalla fedele zanzara Ziz-za.\n\nDopo la presunta morte di Raven, i quattro vengono convocati nella città di Aquilea da alcuni consiglieri per indagare sulla misteriosa scomparsa e uccisione di maghi e stregoni.\n\nPer salvare Aquilea e il mondo intero, i fratelli dovranno riunirsi e affrontare finalmente le colpe del padre.",
@@ -43,7 +43,22 @@
         "character": "Kreike"
       }
     ],
-    "episodes": [],
+    "episodes": [
+      {
+        "number": 1,
+        "title": "Episodio 1 — I Figli del Corvo",
+        "videoId": "lpbDsKQglPY",
+        "duration": "57m",
+        "publishedAt": "2026-12-22",
+        "summary": "Eccoci con la prima puntata della nostra prima campagna di Daggerheart ambientata nel mondo di \"ORDOLINFAE\", un mondo originale creato dal nostro Master Johnny. \nCi presentiamo così a voi, cari spettatori, sperando che vogliate godere di tutti gli episodi di questa campagna e di tutte le storie future.",
+        "synopsisLong": "Nel mondo crepuscolare di Ordo Linfae, retto dalla forza mutagena della Linfa e diviso in città-stato, l'Inquisizione bracca i maghi mentre le gilde manipolano la politica. Al centro della vicenda ci sono quattro fratelli reietti, segnati dall'infanzia brutale imposta dal padre, il leggendario bandito Raven: Nox, freddo Infernis dal corpo ricostruito nel metallo; Ribesel, bardo jazzista che nasconde il volto e affoga i rimorsi nell'alcol; Kreike, orco-Infernis dall'occhio di giada, venduto dal padre alla guardia cittadina; e Oscar, ingenuo detective Ribbet-Infernis accompagnato dalla fedele zanzara Ziz-za. Dopo la presunta morte di Raven, i quattro vengono convocati nella città di Aquilea da alcuni consiglieri per indagare sulla misteriosa scomparsa e uccisione di maghi e stregoni. ",
+        "keyMoments": [],
+        "locations": [],
+        "charactersInScene": [],
+        "tableNotes": "",
+        "draft": false
+      }
+    ],
     "featured": true,
     "draft": false,
     "coverPosition": "50% 50%",
